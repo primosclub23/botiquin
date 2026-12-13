@@ -1,7 +1,7 @@
 /* BOTIQUÍN · service worker.
    Estrategia: red primero para los archivos de la app (así un git push se ve en cuanto hay conexión)
    y copia en caché si no hay red. Las consultas a CIMA / openFDA no se tocan nunca. */
-var V = 'botiquin-v2';
+var V = 'botiquin-v3';
 var SHELL = ['./', 'index.html', 'core.js', 'sources.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'vendor/zxing.min.js'];
 

@@ -51,3 +51,8 @@ Pruebas de lógica (`tests/`) más una prueba de extremo a extremo con Playwrigh
 - Las cajas llevan además un QR con enlace `cima.aemps.es/cima/dochtml/p/<nregistro>/…`. El escáner ahora lee QR_CODE (lector propio, como el resto) y `parseCode` devuelve `kind:'url'` + `nreg`; `onCode` consulta CIMA con `fromNregistro`.
 - Ese QR NO contiene caducidad ni lote: sigue viniendo del Data Matrix (cuadradito) o a mano.
 - Lección: con la foto completa de la caja (2576 px) ZXing no ve el QR (muy pequeño); recortado sí. En uso real hay que acercar la cámara al código.
+
+## Buscador (añadido 2026-12-13)
+- Campo `#q` bajo los contadores (oculto si el botiquín está vacío). Filtra en vivo en las dos vistas (Armario y Por fecha) por nombre, descripción, dosis y nombre del estante; sin distinguir mayúsculas ni acentos (`norm`), todas las palabras deben coincidir.
+- Sin resultados: «No tienes «x»» y botón para añadirlo con el nombre ya puesto.
+- La caché del service worker sube a `botiquin-v3` para que el iPhone recoja la versión nueva.
