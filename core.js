@@ -89,6 +89,9 @@
     var s = String(raw == null ? '' : raw).replace(/^[\x1d\s]+/, '').replace(/^\](d2|C1|E0|E1)/, '').replace(/^[\x1d\s]+/, '').trim();
     var res = { raw: s, kind: 'text', gtin: null, cn6: null, cn7: null, exp: null, lot: null, ndcs: [] };
     var a = null;
+    // QR del prospecto impreso en la caja: enlace a CIMA con el nº de registro.
+    var um = /cima\.aemps\.es\/cima\/dochtml\/(?:p|ft)\/(\d{4,8})\//i.exec(s);
+    if (um) { res.kind = 'url'; res.nreg = um[1]; return res; }
     if (/^\(\d{2,4}\)/.test(s) || /^(01|02|10|17|21)/.test(s) && s.length > 14 && !/^\d{13}$/.test(s)) a = gs1(s);
     if (a && (a['01'] || a['02'])) {
       res.kind = 'gs1';

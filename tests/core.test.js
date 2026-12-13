@@ -121,4 +121,8 @@ t('searchName: une nombre y principio activo sin duplicados', () => {
     ['medicamentos?practiv1=', { resultados: [{ nregistro: '2', nombre: 'B' }, { nregistro: '3', nombre: 'C' }] }]]), core);
   return S.searchName('ibup').then(l => assert.deepStrictEqual(l.map(x => x.nregistro), ['1', '2', '3']));
 });
+t('QR del prospecto: extrae nº de registro', () => {
+  const p = core.parseCode('https://cima.aemps.es/cima/dochtml/p/68331/P_68331.html');
+  assert.strictEqual(p.kind, 'url'); assert.strictEqual(p.nreg, '68331');
+});
 setTimeout(() => console.log(process.exitCode ? '\nHay pruebas que fallan' : '\n' + n + ' pruebas correctas'), 50);

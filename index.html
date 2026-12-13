@@ -554,7 +554,7 @@ function startScan(){
   loadZX().then(function(){
     var Z=window.ZXing;
     function mkReader(fmts){var h=new Map();h.set(Z.DecodeHintType.POSSIBLE_FORMATS,fmts);h.set(Z.DecodeHintType.TRY_HARDER,true);var r=new Z.MultiFormatReader();r.setHints(h);return r}
-    scanReaders=[mkReader([Z.BarcodeFormat.DATA_MATRIX]),mkReader([Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A])];
+    scanReaders=[mkReader([Z.BarcodeFormat.DATA_MATRIX]),mkReader([Z.BarcodeFormat.QR_CODE]),mkReader([Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A])];
     return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
   }).then(function(stream){
     if($('#scan').hidden){stream.getTracks().forEach(function(t){t.stop()});return}
@@ -581,6 +581,14 @@ function startScan(){
 }
 function onCode(text){
   var p=Core.parseCode(text);
+  if(p.nreg){
+    setSrc('QR del prospecto leído. Buscando en CIMA…','busy');
+    S.fromNregistro({nregistro:p.nreg}).then(function(hit){
+      if(!$('#f-name'))return;
+      fillFrom(hit);setSrc('Datos de CIMA (AEMPS). La caducidad no va en este QR: elígela o escanea el otro código (cuadradito) del envase.','ok');
+    }).catch(function(){setSrc('No pude consultar CIMA ahora. Escribe el nombre.','warn')});
+    return;
+  }
   if(p.cn6)scanState.cn=p.cn6;
   if(p.exp)setExp(p.exp);
   if(!p.cn6&&!p.ndcs.length){setSrc('He leído el código, pero no es de un medicamento español.'+(p.exp?' La caducidad ya está puesta.':'')+' Escribe el nombre.','warn');return}

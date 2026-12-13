@@ -46,3 +46,8 @@ Los datos viven en `localStorage` (clave `botiquin.v1`), lista de objetos `{id,n
 
 ## Cómo se probó
 Pruebas de lógica (`tests/`) más una prueba de extremo a extremo con Playwright y Chrome: cámara simulada con un Data Matrix GS1 generado, CIMA simulado, alta, ficha, sugerencias por nombre y carga sin conexión. El guion no está en el repositorio.
+
+## QR del prospecto (añadido 2026-12-13)
+- Las cajas llevan además un QR con enlace `cima.aemps.es/cima/dochtml/p/<nregistro>/…`. El escáner ahora lee QR_CODE (lector propio, como el resto) y `parseCode` devuelve `kind:'url'` + `nreg`; `onCode` consulta CIMA con `fromNregistro`.
+- Ese QR NO contiene caducidad ni lote: sigue viniendo del Data Matrix (cuadradito) o a mano.
+- Lección: con la foto completa de la caja (2576 px) ZXing no ve el QR (muy pequeño); recortado sí. En uso real hay que acercar la cámara al código.
